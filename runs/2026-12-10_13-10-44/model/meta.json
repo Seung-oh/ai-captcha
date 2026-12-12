@@ -1,0 +1,25 @@
+{
+  "class_names": [
+    "오토바이",
+    "자전거",
+    "버스",
+    "트럭",
+    "트랙터",
+    "기차",
+    "다리",
+    "야자수",
+    "산",
+    "고층 건물"
+  ],
+  "data": "cifar100",
+  "custom_dir": null,
+  "threshold_3x3": 0.45,
+  "threshold_4x4": 0.55,
+  "cnn_val_acc": 0.718,
+  "svm_val_acc": 0.72,
+  "svm_C": 1.0,
+  "kmeans_purity": 0.47,
+  "val_pass_3x3": 0.3975,
+  "val_pass_4x4": 0.3933333333333333,
+  "epochs": 20
+}

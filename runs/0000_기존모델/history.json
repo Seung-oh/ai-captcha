@@ -1,0 +1,43 @@
+{
+ "id": "0000_기존모델",
+ "status": "imported",
+ "note": "학습 화면을 쓰기 전에 train.py로 만들어 둔 모델 (epoch별 기록 없음)",
+ "started": "2026-12-10T08:25:16",
+ "settings": {
+  "epochs": 20,
+  "data": "cifar100"
+ },
+ "epochs": [],
+ "batch_loss": [],
+ "svm": [],
+ "threshold": {},
+ "cnn_val_acc": 0.708,
+ "result": {
+  "class_names": [
+   "오토바이",
+   "자전거",
+   "버스",
+   "트럭",
+   "트랙터",
+   "기차",
+   "다리",
+   "야자수",
+   "산",
+   "고층 건물"
+  ],
+  "data": "cifar100",
+  "custom_dir": null,
+  "threshold_3x3": 0.4,
+  "threshold_4x4": 0.65,
+  "cnn_val_acc": 0.708,
+  "svm_val_acc": 0.726,
+  "svm_C": 1.0,
+  "kmeans_purity": 0.438,
+  "val_pass_3x3": 0.38,
+  "val_pass_4x4": 0.4066666666666667,
+  "epochs": 20
+ },
+ "kmeans": {
+  "purity": 0.438
+ }
+}

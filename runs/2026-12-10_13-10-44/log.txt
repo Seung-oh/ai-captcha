@@ -1,0 +1,42 @@
+학습 시작: 2026-12-10_13-10-44  설정 {'epochs': 20, 'batch': 64, 'lr': 0.001, 'data': 'cifar100', 'apply_to_app': True}
+클래스 10개: 오토바이, 자전거, 버스, 트럭, 트랙터, 기차, 다리, 야자수, 산, 고층 건물
+학습 5000장 / 검증 500장 / 문제용 500장
+
+1) CNN 학습 (넘파이 구현, 순방향/역전파 + 경사하강법)
+  [CNN] epoch  1/20  loss 2.168  train acc 0.236  val acc 0.410  (16.2s)
+  [CNN] epoch  2/20  loss 1.822  train acc 0.347  val acc 0.482  (15.0s)
+  [CNN] epoch  3/20  loss 1.688  train acc 0.402  val acc 0.574  (14.9s)
+  [CNN] epoch  4/20  loss 1.563  train acc 0.449  val acc 0.540  (14.9s)
+  [CNN] epoch  5/20  loss 1.478  train acc 0.487  val acc 0.634  (15.7s)
+  [CNN] epoch  6/20  loss 1.413  train acc 0.501  val acc 0.624  (14.8s)
+  [CNN] epoch  7/20  loss 1.325  train acc 0.537  val acc 0.620  (14.4s)
+  [CNN] epoch  8/20  loss 1.285  train acc 0.554  val acc 0.664  (15.0s)
+  [CNN] epoch  9/20  loss 1.231  train acc 0.579  val acc 0.672  (15.4s)
+  [CNN] epoch 10/20  loss 1.191  train acc 0.587  val acc 0.650  (15.1s)
+  [CNN] epoch 11/20  loss 1.156  train acc 0.604  val acc 0.662  (14.3s)
+  [CNN] epoch 12/20  loss 1.124  train acc 0.606  val acc 0.700  (14.6s)
+  [CNN] epoch 13/20  loss 1.091  train acc 0.621  val acc 0.670  (14.4s)
+  [CNN] epoch 14/20  loss 1.041  train acc 0.640  val acc 0.706  (14.5s)
+  [CNN] epoch 15/20  loss 1.012  train acc 0.653  val acc 0.724  (14.5s)
+  [CNN] epoch 16/20  loss 0.998  train acc 0.654  val acc 0.722  (14.4s)
+  [CNN] epoch 17/20  loss 0.974  train acc 0.669  val acc 0.724  (14.7s)
+  [CNN] epoch 18/20  loss 0.968  train acc 0.671  val acc 0.714  (14.5s)
+  [CNN] epoch 19/20  loss 0.972  train acc 0.664  val acc 0.716  (14.8s)
+  [CNN] epoch 20/20  loss 0.974  train acc 0.660  val acc 0.718  (15.0s)
+  CNN 검증 정확도: 71.8%
+
+2) SVM 학습 (CNN 특징 256개 → 클래스별 w·x+b)
+  C=0.1    검증 정확도 71.4%  평균 마진 2/||w|| = 11.729
+  C=1.0    검증 정확도 72.0%  평균 마진 2/||w|| = 5.413
+  C=10.0   검증 정확도 71.6%  평균 마진 2/||w|| = 2.782
+  → C=1.0 선택
+
+3) K-means 군집화 (라벨 없이 특징만으로 묶기)
+  27번 반복 후 수렴, 군집 순도(purity) 47.0%
+  (CAPTCHA를 풀 때는 K-means(k=2)로 타일 점수를 '고를 것/버릴 것'으로 나눔)
+
+4) CAPTCHA 임계값 조정
+  [3x3] 최적 임계값 0.45  → 검증 CAPTCHA 400개 통과율 39.8%
+  [4x4] 최적 임계값 0.55  → 검증 CAPTCHA 150개 통과율 39.3%
+
+모델 저장 완료: runs\2026-12-10_13-10-44\model, models  (총 6.1분)
