@@ -1,0 +1,44 @@
+학습 시작: 2026-12-10_13-57-43  목표 누적 학습 3회 · 60 epoch  설정 {'epochs': 20, 'batch': 64, 'lr': 0.0005, 'data': 'cifar100', 'apply_to_app': True, 'base_model': 'runs\\2026-12-10_13-51-16\\model'}
+클래스 10개: 오토바이, 자전거, 버스, 트럭, 트랙터, 기차, 다리, 야자수, 산, 고층 건물
+학습 5000장 / 검증 500장 / 문제용 500장
+
+1) CNN 학습 (넘파이 구현, 순방향/역전파 + 경사하강법)
+  이어서 학습: runs\2026-12-10_13-51-16\model  (누적 학습 2회 · 40 epoch 모델에서 시작)
+  → 끝나면 누적 학습 3회 · 60 epoch 모델이 됩니다
+  [CNN] epoch  1/20  loss 0.849  train acc 0.710  val acc 0.742  (15.4s)
+  [CNN] epoch  2/20  loss 0.847  train acc 0.708  val acc 0.756  (15.4s)
+  [CNN] epoch  3/20  loss 0.812  train acc 0.721  val acc 0.752  (15.3s)
+  [CNN] epoch  4/20  loss 0.800  train acc 0.721  val acc 0.752  (15.4s)
+  [CNN] epoch  5/20  loss 0.800  train acc 0.731  val acc 0.770  (15.6s)
+  [CNN] epoch  6/20  loss 0.807  train acc 0.723  val acc 0.742  (15.6s)
+  [CNN] epoch  7/20  loss 0.785  train acc 0.736  val acc 0.764  (15.5s)
+  [CNN] epoch  8/20  loss 0.743  train acc 0.750  val acc 0.776  (15.6s)
+  [CNN] epoch  9/20  loss 0.740  train acc 0.747  val acc 0.774  (15.4s)
+  [CNN] epoch 10/20  loss 0.734  train acc 0.746  val acc 0.758  (15.9s)
+  [CNN] epoch 11/20  loss 0.714  train acc 0.755  val acc 0.774  (15.4s)
+  [CNN] epoch 12/20  loss 0.691  train acc 0.769  val acc 0.770  (15.6s)
+  [CNN] epoch 13/20  loss 0.683  train acc 0.771  val acc 0.774  (16.8s)
+  [CNN] epoch 14/20  loss 0.685  train acc 0.774  val acc 0.774  (17.2s)
+  [CNN] epoch 15/20  loss 0.689  train acc 0.773  val acc 0.774  (15.5s)
+  [CNN] epoch 16/20  loss 0.657  train acc 0.777  val acc 0.780  (15.6s)
+  [CNN] epoch 17/20  loss 0.650  train acc 0.779  val acc 0.772  (15.6s)
+  [CNN] epoch 18/20  loss 0.660  train acc 0.777  val acc 0.784  (15.6s)
+  [CNN] epoch 19/20  loss 0.647  train acc 0.782  val acc 0.778  (15.7s)
+  [CNN] epoch 20/20  loss 0.646  train acc 0.781  val acc 0.778  (15.8s)
+  CNN 검증 정확도: 77.8%
+
+2) SVM 학습 (CNN 특징 256개 → 클래스별 w·x+b)
+  C=0.1    검증 정확도 77.6%  평균 마진 2/||w|| = 11.264
+  C=1.0    검증 정확도 79.2%  평균 마진 2/||w|| = 5.347
+  C=10.0   검증 정확도 79.2%  평균 마진 2/||w|| = 2.894
+  → C=1.0 선택
+
+3) K-means 군집화 (라벨 없이 특징만으로 묶기)
+  10번 반복 후 수렴, 군집 순도(purity) 56.2%
+  (CAPTCHA를 풀 때는 K-means(k=2)로 타일 점수를 '고를 것/버릴 것'으로 나눔)
+
+4) CAPTCHA 임계값 조정
+  [3x3] 최적 임계값 0.45  → 검증 CAPTCHA 400개 통과율 50.5%
+  [4x4] 최적 임계값 0.70  → 검증 CAPTCHA 150개 통과율 38.0%
+
+모델 저장 완료: runs\2026-12-10_13-57-43\model, models  (총 6.5분)

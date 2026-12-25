@@ -1,0 +1,44 @@
+클래스 10개: 오토바이, 자전거, 버스, 트럭, 트랙터, 기차, 다리, 야자수, 산, 고층 건물
+학습 5000장 / 검증 500장 / 문제용 500장
+
+1) CNN+GRU 학습 (순방향/역전파 + 경사하강법)
+  이어서 학습: runs/2026-12-25_14-22-57/model  (누적 학습 1회 · 20 epoch 모델에서 시작)
+  → 끝나면 누적 학습 2회 · 40 epoch 모델이 됩니다
+  계산 장치: GPU (NVIDIA GeForce RTX 4070 Ti)
+  [CNN+GRU] epoch  1/20  loss 0.697  train acc 0.853  val acc 0.860  (2.4s)
+  [CNN+GRU] epoch  2/20  loss 0.723  train acc 0.847  val acc 0.834  (1.7s)
+  [CNN+GRU] epoch  3/20  loss 0.749  train acc 0.833  val acc 0.810  (1.8s)
+  [CNN+GRU] epoch  4/20  loss 0.792  train acc 0.817  val acc 0.796  (1.9s)
+  [CNN+GRU] epoch  5/20  loss 0.794  train acc 0.815  val acc 0.810  (1.8s)
+  [CNN+GRU] epoch  6/20  loss 0.774  train acc 0.820  val acc 0.836  (1.8s)
+  [CNN+GRU] epoch  7/20  loss 0.766  train acc 0.824  val acc 0.846  (1.8s)
+  [CNN+GRU] epoch  8/20  loss 0.743  train acc 0.838  val acc 0.838  (1.8s)
+  [CNN+GRU] epoch  9/20  loss 0.707  train acc 0.852  val acc 0.856  (1.9s)
+  [CNN+GRU] epoch 10/20  loss 0.695  train acc 0.856  val acc 0.812  (2.2s)
+  [CNN+GRU] epoch 11/20  loss 0.672  train acc 0.863  val acc 0.822  (2.3s)
+  [CNN+GRU] epoch 12/20  loss 0.646  train acc 0.876  val acc 0.852  (2.2s)
+  [CNN+GRU] epoch 13/20  loss 0.621  train acc 0.888  val acc 0.870  (2.3s)
+  [CNN+GRU] epoch 14/20  loss 0.597  train acc 0.901  val acc 0.872  (2.2s)
+  [CNN+GRU] epoch 15/20  loss 0.574  train acc 0.904  val acc 0.874  (2.1s)
+  [CNN+GRU] epoch 16/20  loss 0.555  train acc 0.914  val acc 0.888  (2.1s)
+  [CNN+GRU] epoch 17/20  loss 0.553  train acc 0.915  val acc 0.876  (2.2s)
+  [CNN+GRU] epoch 18/20  loss 0.541  train acc 0.925  val acc 0.886  (2.1s)
+  [CNN+GRU] epoch 19/20  loss 0.525  train acc 0.925  val acc 0.890  (2.3s)
+  [CNN+GRU] epoch 20/20  loss 0.525  train acc 0.927  val acc 0.894  (2.2s)
+  CNN+GRU 검증 정확도: 89.4%
+
+2) SVM 학습 (CNN 특징 256개 → 클래스별 w·x+b)
+  C=0.1    검증 정확도 88.6%  평균 마진 2/||w|| = 11.058
+  C=1.0    검증 정확도 89.0%  평균 마진 2/||w|| = 6.910
+  C=10.0   검증 정확도 89.4%  평균 마진 2/||w|| = 4.284
+  → C=10.0 선택
+
+3) K-means 군집화 (라벨 없이 특징만으로 묶기)
+  20번 반복 후 수렴, 군집 순도(purity) 79.8%
+  (CAPTCHA를 풀 때는 K-means(k=2)로 타일 점수를 '고를 것/버릴 것'으로 나눔)
+
+4) CAPTCHA 임계값 조정
+  [3x3] 최적 임계값 0.40  → 검증 CAPTCHA 400개 통과율 66.0%
+  [4x4] 최적 임계값 0.80  → 검증 CAPTCHA 400개 통과율 45.5%
+
+모델 저장 완료: runs\2026-12-25_14-24-23\model  (총 1.2분)

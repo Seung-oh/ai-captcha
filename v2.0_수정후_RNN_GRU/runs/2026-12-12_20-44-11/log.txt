@@ -1,0 +1,23 @@
+학습 시작: 2026-12-12_20-44-11  목표 누적 학습 4회 · 80 epoch  설정 {'epochs': 20, 'batch': 64, 'lr': 0.001, 'data': 'cifar100', 'apply_to_app': True, 'base_model': 'models'}
+클래스 10개: 오토바이, 자전거, 버스, 트럭, 트랙터, 기차, 다리, 야자수, 산, 고층 건물
+학습 5000장 / 검증 500장 / 문제용 500장
+
+1) CNN 학습 (넘파이 구현, 순방향/역전파 + 경사하강법)
+  이어서 학습: models  (누적 학습 3회 · 60 epoch 모델에서 시작)
+  → 끝나면 누적 학습 4회 · 80 epoch 모델이 됩니다
+  [CNN] epoch  1/20  loss 0.820  train acc 0.719  val acc 0.760  (10.3s)
+  [CNN] epoch  2/20  loss 0.775  train acc 0.729  val acc 0.754  (15.7s)
+  [CNN] epoch  3/20  loss 0.785  train acc 0.732  val acc 0.744  (15.6s)
+  [CNN] epoch  4/20  loss 0.770  train acc 0.734  val acc 0.718  (10.6s)
+  [CNN] epoch  5/20  loss 0.782  train acc 0.734  val acc 0.776  (10.7s)
+  [CNN] epoch  6/20  loss 0.762  train acc 0.743  val acc 0.754  (9.1s)
+  [CNN] epoch  7/20  loss 0.740  train acc 0.748  val acc 0.782  (12.7s)
+  [CNN] epoch  8/20  loss 0.694  train acc 0.765  val acc 0.770  (11.1s)
+  [CNN] epoch  9/20  loss 0.698  train acc 0.764  val acc 0.770  (10.4s)
+  [CNN] epoch 10/20  loss 0.693  train acc 0.769  val acc 0.786  (10.2s)
+  [CNN] epoch 11/20  loss 0.635  train acc 0.785  val acc 0.790  (11.0s)
+  [CNN] epoch 12/20  loss 0.641  train acc 0.788  val acc 0.794  (10.1s)
+  [CNN] epoch 13/20  loss 0.600  train acc 0.801  val acc 0.786  (9.7s)
+  [CNN] epoch 14/20  loss 0.596  train acc 0.797  val acc 0.790  (9.6s)
+
+■ 사용자가 학습을 중지했습니다. (모델은 저장하지 않음, 여기까지의 기록은 저장됨)

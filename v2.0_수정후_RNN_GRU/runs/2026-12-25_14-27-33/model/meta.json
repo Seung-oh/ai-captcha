@@ -1,0 +1,37 @@
+{
+  "arch": "deep-cnn",
+  "stage_seconds": {
+    "data": 0.1,
+    "net": 30.0,
+    "svm": 2.2,
+    "kmeans": 0.12,
+    "threshold": 22.82
+  },
+  "class_names": [
+    "오토바이",
+    "자전거",
+    "버스",
+    "트럭",
+    "트랙터",
+    "기차",
+    "다리",
+    "야자수",
+    "산",
+    "고층 건물"
+  ],
+  "data": "cifar100",
+  "custom_dir": null,
+  "threshold_3x3": 0.4,
+  "threshold_4x4": 0.7,
+  "cnn_val_acc": 0.846,
+  "svm_val_acc": 0.844,
+  "svm_C": 0.1,
+  "kmeans_purity": 0.81,
+  "val_pass_3x3": 0.5775,
+  "val_pass_4x4": 0.455,
+  "epochs": 20,
+  "train_count": 1,
+  "total_epochs": 20,
+  "base_model": null,
+  "run_id": "2026-12-25_14-27-33"
+}
