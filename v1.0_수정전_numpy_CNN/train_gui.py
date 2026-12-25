@@ -86,7 +86,7 @@ class Recorder:
     def log(self, line):
         with self.lock:
             if not self.log_f.closed:
-                self.log_f.write(line + "\n")
+                self.log_f.write(runs_info.hide_paths(line) + "\n")
                 self.log_f.flush()
 
     def event(self, kind, kw):
@@ -330,7 +330,7 @@ class TrainApp:
             messagebox.showerror("설정 오류", "epoch, 배치, 학습률 값을 확인하세요.")
             return
         base_dir, bc, bt, bid = self._base()
-        settings["base_model"] = str(base_dir) if base_dir else None
+        settings["base_model"] = runs_info.hide_paths(base_dir) if base_dir else None
         base = {"id": bid, "dir": settings["base_model"], "count": bc, "total_epochs": bt} if base_dir else None
         self.target = runs_info.count_label(bc + 1, bt + settings["epochs"])
         self._reset_view_data()
@@ -369,7 +369,7 @@ class TrainApp:
             log(f"학습 시작: {rec.id}  목표 {self.target}  설정 {s}")
             train.run_training("cifar100", None, s["epochs"], s["batch"], s["lr"],
                                log=log, event=event, save_dirs=save_dirs,
-                               init_model_dir=s["base_model"], run_id=rec.id)
+                               init_model_dir=self.base_dir, run_id=rec.id)
             rec.finish("done")
             self.q.put(("finished", {"status": "done"}))
         except train.StopTraining:
@@ -377,7 +377,7 @@ class TrainApp:
             rec.finish("stopped")
             self.q.put(("finished", {"status": "stopped"}))
         except Exception:
-            err = traceback.format_exc()
+            err = runs_info.hide_paths(traceback.format_exc())
             log("\n오류 발생:\n" + err)
             rec.finish("error", err)
             self.q.put(("finished", {"status": "error"}))

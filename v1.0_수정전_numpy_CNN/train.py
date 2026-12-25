@@ -172,7 +172,7 @@ def main():
     base = None
     if args.continue_from:
         c, t, rid = runs_info.lineage(args.continue_from)
-        base = {"id": rid, "dir": str(args.continue_from), "count": c, "total_epochs": t}
+        base = {"id": rid, "dir": runs_info.hide_paths(args.continue_from), "count": c, "total_epochs": t}
     h = {"id": run_id, "status": "running", "started": dt.datetime.now().isoformat(timespec="seconds"),
          "finished": None, "settings": {"epochs": args.epochs, "batch": args.batch, "lr": args.lr, "data": args.data,
                                        "apply_to_app": True, "via": "train.py"},
@@ -186,7 +186,7 @@ def main():
 
     def log(line=""):
         print(line)
-        log_f.write(line + "\n")
+        log_f.write(runs_info.hide_paths(line) + "\n")
         log_f.flush()
 
     def event(kind, **kw):

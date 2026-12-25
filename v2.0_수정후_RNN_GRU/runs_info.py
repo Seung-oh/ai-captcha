@@ -9,6 +9,7 @@
 - 어떤 모델에서 이어서 → (그 모델의 누적 + 1)회 · (그 모델의 epoch + 이번 epoch)
 """
 import json
+import re
 from pathlib import Path
 
 from nets import ARCH_LABEL, NUMPY_ARCH
@@ -17,6 +18,17 @@ ROOT = Path(__file__).resolve().parent
 RUNS_DIR = ROOT / "runs"
 MODEL_DIR = ROOT / "models"
 BASELINE_ID = "0000_기존모델"
+
+
+def hide_paths(text):
+    """기록에 남길 글에서 개인 폴더 경로를 지운다 (프로젝트 안은 상대 경로, 그 밖의 사용자 폴더는 ~)."""
+    text = str(text)
+    for folder, inside, itself in ((ROOT, "", "."), (Path.home(), "~/", "~")):
+        # C:\a\b, C:\\a\\b, C:/a/b 를 모두 같은 경로로 본다
+        pattern = r"[\\/]+".join(re.escape(p.strip("\\/")) for p in folder.parts)
+        text = re.sub(pattern + r"[\\/]+", inside, text, flags=re.I)
+        text = re.sub(pattern + r"(?!\w)", itself, text, flags=re.I)
+    return text
 
 
 def _read_meta(model_dir):
