@@ -1,0 +1,6 @@
+# v3.0은 넘파이를 쓰지 않는다. 신경망, SVM, K-means, 데이터 처리를 모두 PyTorch로 계산한다.
+#   py -m pip install -r requirements.txt      (NVIDIA GPU용, 약 2~3GB)
+# GPU가 없으면:  py -m pip install torch pillow
+--extra-index-url https://download.pytorch.org/whl/cu134
+torch>=2.16
+pillow

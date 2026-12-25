@@ -1,0 +1,37 @@
+{
+  "arch": "gru",
+  "stage_seconds": {
+    "data": 0.02,
+    "net": 43.39,
+    "svm": 2.37,
+    "kmeans": 0.06,
+    "threshold": 3.24
+  },
+  "class_names": [
+    "오토바이",
+    "자전거",
+    "버스",
+    "트럭",
+    "트랙터",
+    "기차",
+    "다리",
+    "야자수",
+    "산",
+    "고층 건물"
+  ],
+  "data": "cifar100",
+  "custom_dir": null,
+  "threshold_3x3": 0.45,
+  "threshold_4x4": 0.8,
+  "cnn_val_acc": 0.8860000371932983,
+  "svm_val_acc": 0.8860000371932983,
+  "svm_C": 0.1,
+  "kmeans_purity": 0.792,
+  "val_pass_3x3": 0.64,
+  "val_pass_4x4": 0.46,
+  "epochs": 20,
+  "train_count": 2,
+  "total_epochs": 40,
+  "base_model": "2026-12-25_14-55-38",
+  "run_id": "2026-12-25_14-56-30"
+}
